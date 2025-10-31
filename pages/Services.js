@@ -63,26 +63,23 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="p-4 md:p-8 lg:p-10">
+    <div className="p-6 md:p-10 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-2 h-16 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></div>
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Service Menu
-              </h1>
-              <p className="text-slate-600 mt-2 text-lg font-medium">
-                Manage your service offerings, pricing, and categories
-              </p>
-            </div>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
+              Services
+            </h1>
+            <p className="text-slate-600 text-base">
+              Manage your service offerings and pricing
+            </p>
           </div>
           <Button
             onClick={() => setShowForm(true)}
-            className="h-12 px-6 text-base font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+            className="h-10 px-5 text-sm font-medium bg-black hover:bg-slate-800 text-white rounded-lg transition-colors"
           >
-            <Plus className="w-5 h-5 mr-2" />
-            Add Service
+            <Plus className="w-4 h-4 mr-2" />
+            Add service
           </Button>
         </div>
 

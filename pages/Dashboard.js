@@ -65,21 +65,16 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="p-4 md:p-8 lg:p-10 space-y-8">
+    <div className="p-6 md:p-10 space-y-8 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto">
-        {/* Enhanced Welcome Header */}
+        {/* Clean Minimal Header */}
         <div className="mb-10">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-2 h-12 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></div>
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                {getGreeting()}!
-              </h1>
-              <p className="text-slate-600 mt-2 text-lg font-medium">
-                Here's what's happening at your salon today
-              </p>
-            </div>
-          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
+            {getGreeting()}
+          </h1>
+          <p className="text-slate-600 text-base">
+            Here's what's happening at your salon today
+          </p>
         </div>
 
         {/* Stats Overview */}

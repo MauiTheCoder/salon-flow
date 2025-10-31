@@ -112,26 +112,19 @@ export default function SeedData() {
   const hasData = existing.hasClients || existing.hasStaff || existing.hasServices || existing.hasAppointments;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <Card className="shadow-xl border-0 overflow-hidden">
-          {/* Header Section */}
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-10 text-white">
-            <div className="flex items-start gap-4">
-              <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                <Database className="w-8 h-8 text-white" />
-              </div>
-              <div className="flex-1">
-                <h1 className="text-4xl font-bold mb-2">Database Seeding</h1>
-                <p className="text-indigo-100 text-lg leading-relaxed">
-                  Populate your application with realistic sample data for development and testing purposes
-                </p>
-              </div>
-            </div>
-          </div>
+    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto">
+        <div className="mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
+            Seed Database
+          </h1>
+          <p className="text-slate-600 text-base">
+            Populate your application with sample data for testing
+          </p>
+        </div>
 
-          {/* Content Section */}
-          <div className="px-8 py-8">{hasData && (
+        <Card className="bg-white border border-slate-200 shadow-sm">
+          <div className="p-8">{hasData && (
             <div className="mb-8 p-5 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg shadow-sm">
               <div className="flex items-start gap-3">
                 <AlertCircle className="w-6 h-6 text-amber-600 mt-0.5 flex-shrink-0" />
@@ -224,21 +217,21 @@ export default function SeedData() {
             )}
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Button
                 onClick={seedDatabase}
                 disabled={loading}
-                className="flex-1 h-14 text-base font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 h-10 text-sm font-medium bg-black hover:bg-slate-800 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
-                    <div className="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin mr-3" />
-                    Seeding Database...
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                    Seeding...
                   </>
                 ) : (
                   <>
-                    <Database className="w-5 h-5 mr-3" />
-                    Seed Database
+                    <Database className="w-4 h-4 mr-2" />
+                    Seed database
                   </>
                 )}
               </Button>
@@ -247,10 +240,10 @@ export default function SeedData() {
                 onClick={clearDatabase}
                 disabled={loading}
                 variant="outline"
-                className="h-14 text-base font-semibold border-2 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed px-8"
+                className="h-10 text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed px-5"
               >
-                <Trash2 className="w-5 h-5 mr-3" />
-                Clear All Data
+                <Trash2 className="w-4 h-4 mr-2" />
+                Clear data
               </Button>
             </div>
 
