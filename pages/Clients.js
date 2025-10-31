@@ -4,10 +4,11 @@ import { Client } from "@/entities/all";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton"; // Added Skeleton import
+import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Search, Users, Phone, Mail, Star, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { format, parseISO } from "date-fns";
+import { useToast } from "@/components/ui/toast";
 
 import {
   Dialog,
@@ -28,6 +29,7 @@ export default function ClientsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [deletingClient, setDeletingClient] = useState(null);
+  const { addToast } = useToast();
 
   useEffect(() => {
     loadClients();
@@ -41,25 +43,36 @@ export default function ClientsPage() {
   };
 
   const handleSubmit = async (clientData) => {
-    if (editingClient) {
-      await Client.update(editingClient.id, clientData);
-    } else {
-      await Client.create(clientData);
+    try {
+      if (editingClient) {
+        await Client.update(editingClient.id, clientData);
+        addToast('Client updated successfully', 'success');
+      } else {
+        await Client.create(clientData);
+        addToast('Client created successfully', 'success');
+      }
+      setShowForm(false);
+      setEditingClient(null);
+      loadClients();
+    } catch (error) {
+      addToast('Failed to save client', 'error');
     }
-    setShowForm(false);
-    setEditingClient(null);
-    loadClients();
   };
 
   const handleDeleteClient = async () => {
     if (deletingClient) {
-      await Client.delete(deletingClient.id);
-      if (selectedClient?.id === deletingClient.id) {
-        setSelectedClient(null);
+      try {
+        await Client.delete(deletingClient.id);
+        if (selectedClient?.id === deletingClient.id) {
+          setSelectedClient(null);
+        }
+        addToast('Client deleted successfully', 'success');
+        setShowDeleteDialog(false);
+        setDeletingClient(null);
+        loadClients();
+      } catch (error) {
+        addToast('Failed to delete client', 'error');
       }
-      setShowDeleteDialog(false);
-      setDeletingClient(null);
-      loadClients();
     }
   };
 
@@ -131,6 +144,27 @@ export default function ClientsPage() {
                         <Skeleton className="h-6 w-16" />
                       </div>
                     ))
+                  ) : filteredClients.length === 0 ? (
+                    <div className="text-center py-16">
+                      <Users className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+                      <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                        {searchTerm ? "No clients found" : "No clients yet"}
+                      </h3>
+                      <p className="text-slate-500 mb-6 max-w-sm mx-auto">
+                        {searchTerm
+                          ? "Try adjusting your search terms"
+                          : "Get started by adding your first client to the database"}
+                      </p>
+                      {!searchTerm && (
+                        <Button
+                          onClick={() => setShowForm(true)}
+                          className="h-10 px-5 text-sm font-medium bg-black hover:bg-slate-800 text-white rounded-lg transition-colors"
+                        >
+                          <Plus className="w-4 h-4 mr-2" />
+                          Add your first client
+                        </Button>
+                      )}
+                    </div>
                   ) : (
                     filteredClients.map((client) => (
                       <div
@@ -139,7 +173,7 @@ export default function ClientsPage() {
                         className="flex items-center justify-between p-4 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition-all duration-200 hover:shadow-md"
                       >
                         <div className="flex items-center space-x-4">
-                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white font-medium">
+                          <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white font-medium text-sm">
                             {client.first_name[0]}{client.last_name[0]}
                           </div>
                           <div>

@@ -70,7 +70,7 @@ export default function AppointmentList({
         return (
           <div key={appointment.id} className="flex items-center justify-between p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition-all duration-200">
             <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white font-medium">
+              <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white font-medium text-sm">
                 {client?.first_name?.[0]}{client?.last_name?.[0]}
               </div>
               <div>

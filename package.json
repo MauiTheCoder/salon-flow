@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "serve": "npx http-server -p 3000 -c-1"
   },
   "dependencies": {
     "date-fns": "^4.1.0",

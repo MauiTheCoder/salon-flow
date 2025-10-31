@@ -83,8 +83,47 @@ export default function ServicesPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => (
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array(6).fill(0).map((_, i) => (
+              <Card key={i} className="bg-white/70 backdrop-blur-sm border-slate-200">
+                <CardHeader>
+                  <div className="space-y-2">
+                    <div className="h-5 bg-slate-200 rounded w-3/4 animate-pulse" />
+                    <div className="h-4 bg-slate-200 rounded w-1/2 animate-pulse" />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="h-4 bg-slate-200 rounded w-full animate-pulse" />
+                    <div className="h-4 bg-slate-200 rounded w-2/3 animate-pulse" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : services.length === 0 ? (
+          <Card className="bg-white/70 backdrop-blur-sm border-slate-200">
+            <CardContent className="text-center py-16">
+              <Scissors className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                No services yet
+              </h3>
+              <p className="text-slate-500 mb-6 max-w-sm mx-auto">
+                Create your service catalog to start booking appointments
+              </p>
+              <Button
+                onClick={() => setShowForm(true)}
+                className="h-10 px-5 text-sm font-medium bg-black hover:bg-slate-800 text-white rounded-lg transition-colors"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Add your first service
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service) => (
             <Card 
               key={service.id}
               className="bg-white/70 backdrop-blur-sm border-slate-200 hover:shadow-lg transition-all duration-300 group"
@@ -147,8 +186,9 @@ export default function ServicesPage() {
                 )}
               </CardContent>
             </Card>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {showForm && (
           <ServiceForm

@@ -127,6 +127,27 @@ export default function StaffPage() {
                         <Skeleton className="h-6 w-16" />
                       </div>
                     ))
+                  ) : filteredStaff.length === 0 ? (
+                    <div className="text-center py-16">
+                      <UserCheck className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+                      <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                        {searchTerm ? "No staff found" : "No team members yet"}
+                      </h3>
+                      <p className="text-slate-500 mb-6 max-w-sm mx-auto">
+                        {searchTerm
+                          ? "Try adjusting your search terms"
+                          : "Build your team by adding your first staff member"}
+                      </p>
+                      {!searchTerm && (
+                        <Button
+                          onClick={() => setShowForm(true)}
+                          className="h-10 px-5 text-sm font-medium bg-black hover:bg-slate-800 text-white rounded-lg transition-colors"
+                        >
+                          <Plus className="w-4 h-4 mr-2" />
+                          Add your first team member
+                        </Button>
+                      )}
+                    </div>
                   ) : (
                     filteredStaff.map((member) => (
                       <div 
@@ -135,7 +156,7 @@ export default function StaffPage() {
                         className="flex items-center justify-between p-4 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition-all duration-200 hover:shadow-md"
                       >
                         <div className="flex items-center space-x-4">
-                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center text-white font-medium relative">
+                          <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white font-medium text-sm relative">
                             {member.first_name[0]}{member.last_name[0]}
                             {member.role === 'manager' && (
                               <Crown className="w-3 h-3 absolute -top-1 -right-1 text-amber-400" />
