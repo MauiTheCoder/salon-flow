@@ -56,14 +56,19 @@ export default function CalendarPage() {
   const selectedDayAppointments = selectedDay ? appointmentsByDay[format(selectedDay, 'yyyy-MM-dd')] : [];
 
   return (
-    <div className="p-4 md:p-8">
+    <div className="p-4 md:p-8 lg:p-10">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Booking Calendar
-            </h1>
-            <p className="text-slate-600 mt-2">View and manage your schedule at a glance</p>
+        <div className="mb-10">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-16 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></div>
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Booking Calendar
+              </h1>
+              <p className="text-slate-600 mt-2 text-lg font-medium">
+                View and manage your schedule at a glance
+              </p>
+            </div>
           </div>
         </div>
 

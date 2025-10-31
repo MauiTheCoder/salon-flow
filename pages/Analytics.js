@@ -80,17 +80,22 @@ export default function AnalyticsPage() {
   const filteredData = getFilteredData();
 
   return (
-    <div className="p-4 md:p-8">
+    <div className="p-4 md:p-8 lg:p-10">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Business Analytics
-            </h1>
-            <p className="text-slate-600 mt-2">Track performance and grow your business</p>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-16 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full"></div>
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Business Analytics
+              </h1>
+              <p className="text-slate-600 mt-2 text-lg font-medium">
+                Track performance metrics and grow your business
+              </p>
+            </div>
           </div>
           <Select value={timeRange} onValueChange={setTimeRange}>
-            <SelectTrigger className="w-32">
+            <SelectTrigger className="w-40 h-12 text-base font-medium">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
