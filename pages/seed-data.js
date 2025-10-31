@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { sampleClients, sampleStaff, sampleServices, generateSampleAppointments } from '../utils/seedData';
 import { Client, Staff, Service, Appointment } from '@/entities/all';
 import { Button } from '@/components/ui/button';
@@ -9,8 +9,21 @@ export default function SeedData() {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
   const [seeded, setSeeded] = useState(false);
+  const [existing, setExisting] = useState({
+    hasClients: false,
+    hasStaff: false,
+    hasServices: false,
+    hasAppointments: false
+  });
 
   const checkExistingData = () => {
+    if (typeof window === 'undefined') return {
+      hasClients: false,
+      hasStaff: false,
+      hasServices: false,
+      hasAppointments: false
+    };
+
     const clients = localStorage.getItem('Client');
     const staff = localStorage.getItem('Staff');
     const services = localStorage.getItem('Service');
@@ -23,6 +36,10 @@ export default function SeedData() {
       hasAppointments: appointments && JSON.parse(appointments).length > 0
     };
   };
+
+  useEffect(() => {
+    setExisting(checkExistingData());
+  }, []);
 
   const seedDatabase = async () => {
     setLoading(true);
@@ -66,6 +83,7 @@ export default function SeedData() {
         • ${createdAppointments.length} appointments`);
 
       setSeeded(true);
+      setExisting(checkExistingData());
     } catch (error) {
       console.error('Error seeding database:', error);
       setStatus(`❌ Error seeding database: ${error.message}`);
@@ -82,100 +100,144 @@ export default function SeedData() {
       localStorage.removeItem('Appointment');
       setStatus('🗑️ All data cleared from localStorage');
       setSeeded(false);
+      setExisting({
+        hasClients: false,
+        hasStaff: false,
+        hasServices: false,
+        hasAppointments: false
+      });
     }
   };
 
-  const existing = checkExistingData();
   const hasData = existing.hasClients || existing.hasStaff || existing.hasServices || existing.hasAppointments;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-12 px-4">
-      <div className="max-w-3xl mx-auto">
-        <Card className="p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
-              <Database className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">Seed Database</h1>
-              <p className="text-slate-600">Populate your application with sample data for testing</p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        <Card className="shadow-xl border-0 overflow-hidden">
+          {/* Header Section */}
+          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-10 text-white">
+            <div className="flex items-start gap-4">
+              <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                <Database className="w-8 h-8 text-white" />
+              </div>
+              <div className="flex-1">
+                <h1 className="text-4xl font-bold mb-2">Database Seeding</h1>
+                <p className="text-indigo-100 text-lg leading-relaxed">
+                  Populate your application with realistic sample data for development and testing purposes
+                </p>
+              </div>
             </div>
           </div>
 
-          {hasData && (
-            <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <div className="flex items-start gap-2">
-                <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-yellow-900">Existing Data Detected</h3>
-                  <p className="text-sm text-yellow-800 mt-1">
+          {/* Content Section */}
+          <div className="px-8 py-8">{hasData && (
+            <div className="mb-8 p-5 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg shadow-sm">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="w-6 h-6 text-amber-600 mt-0.5 flex-shrink-0" />
+                <div className="flex-1">
+                  <h3 className="font-bold text-amber-900 text-lg mb-2">Existing Data Detected</h3>
+                  <p className="text-amber-800 mb-3 leading-relaxed">
                     The following data already exists in your database:
                   </p>
-                  <ul className="text-sm text-yellow-800 mt-2 space-y-1">
-                    {existing.hasClients && <li>• Clients</li>}
-                    {existing.hasStaff && <li>• Staff</li>}
-                    {existing.hasServices && <li>• Services</li>}
-                    {existing.hasAppointments && <li>• Appointments</li>}
+                  <ul className="text-amber-900 mb-3 space-y-1.5 ml-1">
+                    {existing.hasClients && <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-amber-600 rounded-full"></span>Clients</li>}
+                    {existing.hasStaff && <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-amber-600 rounded-full"></span>Staff</li>}
+                    {existing.hasServices && <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-amber-600 rounded-full"></span>Services</li>}
+                    {existing.hasAppointments && <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-amber-600 rounded-full"></span>Appointments</li>}
                   </ul>
-                  <p className="text-sm text-yellow-800 mt-2">
-                    Seeding will replace all existing data.
+                  <p className="text-amber-800 font-semibold">
+                    ⚠️ Seeding will replace all existing data
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          <div className="space-y-4">
-            <div className="bg-slate-50 p-6 rounded-lg">
-              <h2 className="font-semibold text-slate-900 mb-3">What will be created:</h2>
-              <ul className="space-y-2 text-slate-700">
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span>6 sample clients with realistic data</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span>4 staff members with different roles and schedules</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span>10 service offerings across different categories</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span>100+ appointments spanning past 30 days and next 14 days</span>
-                </li>
-              </ul>
+            {/* What Will Be Created */}
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+                <CheckCircle className="w-6 h-6 text-green-600" />
+                Sample Data Overview
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <span className="text-blue-600 font-bold text-lg">6</span>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">Sample Clients</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">With realistic profiles and purchase history</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <span className="text-purple-600 font-bold text-lg">4</span>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">Staff Members</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">With different roles and working schedules</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <span className="text-green-600 font-bold text-lg">10</span>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">Service Offerings</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">Across haircut, coloring, and beauty categories</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <span className="text-indigo-600 font-bold text-lg">100+</span>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">Appointments</h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">Spanning past 30 days and next 14 days</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
+            {/* Status Messages */}
             {status && (
-              <div className={`p-4 rounded-lg ${
+              <div className={`mb-8 p-6 rounded-xl shadow-sm border-l-4 ${
                 status.includes('✅')
-                  ? 'bg-green-50 border border-green-200 text-green-800'
+                  ? 'bg-green-50 border-green-500 text-green-900'
                   : status.includes('❌')
-                  ? 'bg-red-50 border border-red-200 text-red-800'
+                  ? 'bg-red-50 border-red-500 text-red-900'
                   : status.includes('🗑️')
-                  ? 'bg-slate-50 border border-slate-200 text-slate-800'
-                  : 'bg-blue-50 border border-blue-200 text-blue-800'
+                  ? 'bg-slate-50 border-slate-400 text-slate-900'
+                  : 'bg-blue-50 border-blue-500 text-blue-900'
               }`}>
-                <pre className="whitespace-pre-wrap font-mono text-sm">{status}</pre>
+                <pre className="whitespace-pre-wrap font-medium text-base leading-relaxed">{status}</pre>
               </div>
             )}
 
-            <div className="flex gap-3">
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 onClick={seedDatabase}
                 disabled={loading}
-                className="flex-1 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700"
+                className="flex-1 h-14 text-base font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
-                    Seeding...
+                    <div className="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin mr-3" />
+                    Seeding Database...
                   </>
                 ) : (
                   <>
-                    <Database className="w-4 h-4 mr-2" />
+                    <Database className="w-5 h-5 mr-3" />
                     Seed Database
                   </>
                 )}
@@ -185,20 +247,23 @@ export default function SeedData() {
                 onClick={clearDatabase}
                 disabled={loading}
                 variant="outline"
-                className="border-red-300 text-red-600 hover:bg-red-50"
+                className="h-14 text-base font-semibold border-2 border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed px-8"
               >
-                <Trash2 className="w-4 h-4 mr-2" />
+                <Trash2 className="w-5 h-5 mr-3" />
                 Clear All Data
               </Button>
             </div>
 
+            {/* Success Link */}
             {seeded && (
-              <div className="text-center pt-4">
+              <div className="mt-8 text-center p-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl border border-indigo-200">
+                <p className="text-slate-700 mb-3 font-medium">Database seeding completed successfully!</p>
                 <a
                   href="/Dashboard"
-                  className="text-indigo-600 hover:text-indigo-700 font-medium underline"
+                  className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-semibold text-lg transition-colors"
                 >
-                  Go to Dashboard →
+                  Go to Dashboard
+                  <span className="text-xl">→</span>
                 </a>
               </div>
             )}
