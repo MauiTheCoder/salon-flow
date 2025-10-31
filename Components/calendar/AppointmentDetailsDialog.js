@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { SendEmail } from "@/integrations/Core";
 import { Clock, User, Scissors, Mail, Bell, Loader2 } from "lucide-react";
 import { format, parseISO } from "date-fns";
 
@@ -35,19 +34,13 @@ export default function AppointmentDetailsDialog({ isOpen, onClose, day, appoint
       <p>Best regards,<br/>Your Salon</p>
     `;
 
-    try {
-      await SendEmail({
-        to: client.email,
-        subject,
-        body
-      });
-      alert("Reminder sent successfully!");
-    } catch (error) {
-      console.error("Failed to send reminder:", error);
-      alert("Failed to send reminder. Please try again.");
-    } finally {
+    // Simulate sending email (email integration to be implemented)
+    setTimeout(() => {
+      console.log("Email reminder would be sent to:", client.email);
+      console.log("Subject:", subject);
+      alert(`Email reminder simulation:\n\nTo: ${client.email}\nSubject: ${subject}\n\n(Email integration not yet configured)`);
       setReminding(prev => ({ ...prev, [appointment.id]: false }));
-    }
+    }, 1000);
   };
 
   return (
